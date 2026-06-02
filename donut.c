@@ -47,7 +47,13 @@ void render_frame(double X, double Z) {
             const double sint = sin(theta);
             const double cost = cos(theta);
 
-            double l = sinZ * cosp * cost + cosZ * (sint * cosX + sinX * sinp * cost) - sint * sinX + cosX * sinp * cost;
+            double lx = 0;
+            double ly = 1;
+            double lz = -1;
+            double l = lx*(cosZ*cosp*cost-sinZ*cosX*sint-sinZ*sinX*sinp*cost) \
+                     + ly*(sinZ*cosp*cost+cosZ*sint*cosX+cosZ*sinX*sinp*cost) \
+                     + lz*(sint*sinX-cosX*sinp*cost);
+            l = l / sqrt(lx*lx+ly*ly+lz*lz);
 
             double x = (R1 * cost + R2) * (cosZ * cosp - sinZ * sinX * sinp) - sinZ * cosX * R1 * sint;
             double y = (R1 * cost + R2) * (sinZ * cosp + cosZ * sinX * sinp) + cosZ * cosX * R1 * sint;
@@ -58,7 +64,7 @@ void render_frame(double X, double Z) {
             double xp = K1 * x * zbv;
             double yp = K1 * y * zbv;
 
-            int li = (int) (l * 8);
+            int li = (int) (l * 12);
             if (li < 0) li = 0;
             plot(xp, yp, zbv, ".,-~:;=!*#$@"[li]);
         }
