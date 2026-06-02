@@ -5,7 +5,7 @@
 #define R1 1
 #define R2 2
 
-#define K1 25
+#define K1 50
 #define K2 6
 
 #define PI 3.14159265358979
@@ -13,8 +13,8 @@
 #define PHI_SPACING 0.02
 #define THETA_SPACING 0.02
 
-#define screen_width 40
-#define screen_height 35
+#define screen_width 70
+#define screen_height 70
 
 char output[screen_height][screen_width];
 double zbuffer[screen_height][screen_width];
@@ -64,9 +64,11 @@ void render_frame(double X, double Z) {
             double xp = K1 * x * zbv;
             double yp = K1 * y * zbv;
 
-            int li = (int) (l * 12);
+            char gradient[] = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+
+            int li = (int) (sizeof(gradient) * l);
             if (li < 0) li = 0;
-            plot(xp, yp, zbv, ".,-~:;=!*#$@"[li]);
+            plot(xp, yp, zbv, gradient[li]);
         }
     }
 }
@@ -100,9 +102,6 @@ int main(int argc, char** argv) {
     init_out();
     render_frame(xr, zr);
     display();
-
-    puts("press enter to exit ...");
-    getchar();
 
     return 0;
 }
